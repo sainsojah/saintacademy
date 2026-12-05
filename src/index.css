@@ -5,39 +5,39 @@
 /* ---------- Saint Enterprise tokens (RGB triplets so /opacity works) ---------- */
 @layer base {
   :root {
-    /* Warm ivory paper system */
-    --surface: 252 250 245;
-    --surface-dim: 236 231 220;
-    --surface-bright: 255 254 251;
-    --surface-container-lowest: 252 251 248;
-    --surface-container-low: 249 246 239;
-    --surface-container: 243 239 230;
-    --surface-container-high: 236 231 220;
-    --surface-container-highest: 228 223 211;
-    --surface-variant: 228 223 211;
-    --on-surface: 19 24 27;
-    --on-surface-variant: 74 82 87;
-    --outline: 148 140 124;
-    --outline-variant: 228 223 211;
+    /* Warm parchment — no cool greys */
+    --surface: 255 248 240;            /* #FFF8F0 champagne parchment */
+    --surface-dim: 242 228 208;
+    --surface-bright: 255 252 248;
+    --surface-container-lowest: 255 253 249;
+    --surface-container-low: 255 246 236;
+    --surface-container: 250 236 220;
+    --surface-container-high: 244 226 204;
+    --surface-container-highest: 236 214 186;
+    --surface-variant: 236 214 186;
+    --on-surface: 36 28 22;            /* warm espresso ink */
+    --on-surface-variant: 92 74 55;    /* warm cocoa, not grey */
+    --outline: 176 148 112;            /* sand-brass */
+    --outline-variant: 232 212 184;    /* warm sand hairlines */
     /* Deep emerald */
     --primary: 11 79 58;
-    --on-primary: 246 243 236;
-    --primary-container: 196 220 208;
+    --on-primary: 255 248 240;
+    --primary-container: 198 224 210;
     --on-primary-container: 8 48 36;
     /* Logo blue — rare highlights only */
     --secondary: 37 99 201;
     --on-secondary: 255 255 255;
     --secondary-container: 214 227 248;
-    /* Muted brass accent */
-    --brass: 176 141 87;
-    --on-brass: 19 24 27;
+    /* Antique brass */
+    --brass: 184 138 72;
+    --on-brass: 36 28 22;
     /* Deep forest contrast bands */
     --forest: 14 42 34;
-    --on-forest: 246 243 236;
-    --tertiary: 176 141 87;
+    --on-forest: 255 248 240;
+    --tertiary: 184 138 72;
     --error: 166 48 48;
     --inverse-surface: 14 42 34;
-    --inverse-on-surface: 246 243 236;
+    --inverse-on-surface: 255 248 240;
     --inverse-primary: 122 186 158;
     color-scheme: light;
   }

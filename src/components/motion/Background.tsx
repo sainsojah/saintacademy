@@ -71,7 +71,8 @@ export function Background() {
     };
 
     const fillBase = () => {
-      ctx.fillStyle = isDark() ? "#0E1A17" : "#FCFAF5";
+      // Champagne parchment — warm, never grey
+      ctx.fillStyle = isDark() ? "#0E1A17" : "#FFF8F0";
       ctx.fillRect(0, 0, w, h);
     };
 
@@ -83,14 +84,14 @@ export function Background() {
       ctx.save();
       ctx.translate(n.x, n.y);
       ctx.rotate(n.rot);
-      ctx.fillStyle = dark ? "rgba(246,243,236,0.04)" : "rgba(252,251,248,0.72)";
-      ctx.strokeStyle = dark ? "rgba(176,141,87,0.28)" : "rgba(11,79,58,0.18)";
+      ctx.fillStyle = dark ? "rgba(255,248,240,0.05)" : "rgba(255,252,248,0.85)";
+      ctx.strokeStyle = dark ? "rgba(196,164,110,0.35)" : "rgba(184,138,72,0.45)";
       ctx.lineWidth = 1;
       roundRect(ctx, -pw / 2, -ph / 2, pw, ph, 3);
       ctx.fill();
       ctx.stroke();
-      // hairline “lines” on the page
-      ctx.strokeStyle = dark ? "rgba(246,243,236,0.12)" : "rgba(74,82,87,0.18)";
+      // hairline “lines” on the page — warm cocoa, not grey
+      ctx.strokeStyle = dark ? "rgba(255,248,240,0.14)" : "rgba(92,74,55,0.22)";
       ctx.beginPath();
       for (let i = 0; i < 4; i++) {
         const yy = -ph / 2 + 8 + i * 6;
@@ -163,14 +164,15 @@ export function Background() {
           }
 
           const nearPage = a.kind === "page" || b.kind === "page";
+          // Emerald + brass only — never cool grey
           ctx.strokeStyle = dark
             ? nearPage
-              ? `rgba(196,164,110,${alpha * 0.9})`
+              ? `rgba(196,164,110,${alpha})`
               : `rgba(122,186,158,${alpha})`
             : nearPage
-              ? `rgba(176,141,87,${alpha})`
-              : `rgba(11,79,58,${alpha})`;
-          ctx.lineWidth = nearPage ? 1.1 : 0.8;
+              ? `rgba(184,138,72,${Math.min(1, alpha + 0.08)})`
+              : `rgba(11,79,58,${Math.min(1, alpha + 0.06)})`;
+          ctx.lineWidth = nearPage ? 1.15 : 0.9;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -191,8 +193,8 @@ export function Background() {
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r + boost * 1.2, 0, Math.PI * 2);
           ctx.fillStyle = dark
-            ? `rgba(122,186,158,${0.35 + boost})`
-            : `rgba(11,79,58,${0.28 + boost})`;
+            ? `rgba(122,186,158,${0.4 + boost})`
+            : `rgba(11,79,58,${0.42 + boost})`;
           ctx.fill();
         }
       }
