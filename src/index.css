@@ -128,6 +128,11 @@
     mix-blend-mode: soft-light;
   }
 
+  /* Logo files include a white plate — multiply softens it on ivory; dark keeps a light backing */
+  .dark img[src*="logo"] {
+    mix-blend-mode: normal !important;
+  }
+
   .section-pad {
     @apply py-12 md:py-20 lg:py-[5.5rem];
   }

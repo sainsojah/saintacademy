@@ -52,7 +52,8 @@ export function Header() {
             alt=""
             width={40}
             height={40}
-            className="h-9 w-9 rounded-sm object-contain transition-transform duration-500 ease-out group-hover:-translate-y-0.5 md:h-10 md:w-10"
+            className="h-9 w-9 rounded-sm object-contain transition-transform duration-500 ease-out group-hover:-translate-y-0.5 md:h-10 md:w-10 dark:bg-surface-bright dark:p-0.5"
+            style={{ mixBlendMode: "multiply" }}
           />
           <span className="flex flex-col leading-tight">
             <span className="font-headline text-title-md tracking-tight text-on-surface">

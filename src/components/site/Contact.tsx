@@ -38,7 +38,7 @@ export function Contact({ defaultService }: { defaultService?: string }) {
         <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-gutter-lg lg:col-span-5">
             <SectionHeading
-              index="06"
+              index="07"
               className="mb-0"
               eyebrow="Contact"
               title="Tell us what to build."

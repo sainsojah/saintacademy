@@ -25,7 +25,15 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-gutter-xl md:grid-cols-12">
           <div className="flex max-w-sm flex-col gap-gutter-sm md:col-span-5">
             <div className="flex items-center gap-gutter-sm">
-              <img src={logo} alt="" width={32} height={32} loading="lazy" className="h-8 w-8 rounded-sm object-contain" />
+              <img
+                src={logo}
+                alt=""
+                width={32}
+                height={32}
+                loading="lazy"
+                className="h-8 w-8 rounded-sm object-contain dark:bg-surface-bright dark:p-0.5"
+                style={{ mixBlendMode: "multiply" }}
+              />
               <span className="font-headline text-title-md text-on-surface">Saint Enterprise</span>
             </div>
             <p className="font-body text-body-sm italic text-on-surface-variant">

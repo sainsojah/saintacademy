@@ -18,7 +18,7 @@ export function Testimonials() {
         tone="brass"
         eyebrow="Testimonials"
         title="What clients say."
-        lede="Placeholder quotes — replace with real names and results when ready."
+        lede="Early client notes. Swap in real names and metrics when you have them."
       />
       <div className="relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest p-gutter-lg md:p-gutter-xl">
         <blockquote key={i} className="animate-fade-up">

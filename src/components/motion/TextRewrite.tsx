@@ -15,7 +15,11 @@ interface Props {
   seoText: string;
 }
 
-/** Delete-and-retype headline cycle with a thin caret. Fixed min-height prevents layout shift. */
+/**
+ * Delete-and-retype cycle with a thin caret.
+ * Never leaves a long blank gap: swaps to the next phrase after a brief pause at empty.
+ * Fixed min-height prevents layout shift.
+ */
 export function TextRewrite({ phrases = DEFAULTS, className, seoText }: Props) {
   const [index, setIndex] = useState(0);
   const [text, setText] = useState(phrases[0]);
@@ -27,45 +31,50 @@ export function TextRewrite({ phrases = DEFAULTS, className, seoText }: Props) {
       return;
     }
     let timer = 0;
-    const current = phrases[index];
 
     if (phase === "holding") {
-      timer = window.setTimeout(() => setPhase("deleting"), 2200);
+      timer = window.setTimeout(() => setPhase("deleting"), 2600);
     } else if (phase === "deleting") {
-      if (text.length === 0) {
-        setIndex((i) => (i + 1) % phrases.length);
+      if (text.length <= 1) {
+        // Jump to next phrase quickly so the line never sits empty
+        const next = (index + 1) % phrases.length;
+        setIndex(next);
+        setText("");
         setPhase("typing");
       } else {
-        timer = window.setTimeout(() => setText((t) => t.slice(0, -1)), 28);
+        timer = window.setTimeout(() => setText((t) => t.slice(0, -1)), 22);
       }
     } else {
-      if (text === current) {
+      const target = phrases[index];
+      if (text === target) {
         setPhase("holding");
       } else {
-        timer = window.setTimeout(() => setText(current.slice(0, text.length + 1)), 42);
+        timer = window.setTimeout(() => setText(target.slice(0, text.length + 1)), 38);
       }
     }
     return () => clearTimeout(timer);
   }, [phase, text, index, phrases]);
 
-  useEffect(() => {
-    if (phase === "typing" && text === "") {
-      // ensure we start from empty when switching phrase
-    }
-  }, [phase, text]);
+  // Longest phrase reserves vertical space so layout never jumps
+  const spacer = phrases.reduce((a, b) => (a.length >= b.length ? a : b), "");
 
   return (
     <div className={cn("relative", className)}>
       <h1 className="sr-only">{seoText}</h1>
       <p
         aria-hidden="true"
-        className="min-h-[2.6em] font-display text-display-lg-mobile text-on-surface md:min-h-[2.2em] md:text-display-lg"
+        className="font-display text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.2] tracking-[-0.02em] text-on-surface"
       >
-        <span>{text}</span>
-        <span
-          className="ml-0.5 inline-block h-[0.85em] w-[2px] translate-y-[0.1em] bg-brass align-baseline"
-          style={{ animation: "caret-blink 1s step-end infinite" }}
-        />
+        <span className="invisible block select-none" aria-hidden="true">
+          {spacer}
+        </span>
+        <span className="absolute inset-0">
+          <span>{text || "\u00a0"}</span>
+          <span
+            className="ml-0.5 inline-block h-[0.85em] w-[2px] translate-y-[0.08em] bg-brass align-baseline"
+            style={{ animation: "caret-blink 1s step-end infinite" }}
+          />
+        </span>
       </p>
     </div>
   );
