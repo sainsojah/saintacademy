@@ -5,39 +5,39 @@
 /* ---------- Saint Enterprise tokens (RGB triplets so /opacity works) ---------- */
 @layer base {
   :root {
-    /* Warm ivory paper system */
-    --surface: 246 243 236;
-    --surface-dim: 232 227 216;
-    --surface-bright: 252 251 248;
-    --surface-container-lowest: 252 251 248;
-    --surface-container-low: 249 246 239;
-    --surface-container: 243 239 230;
-    --surface-container-high: 236 231 220;
-    --surface-container-highest: 228 223 211;
-    --surface-variant: 228 223 211;
-    --on-surface: 19 24 27;
-    --on-surface-variant: 74 82 87;
-    --outline: 148 140 124;
-    --outline-variant: 228 223 211;
+    /* Soft sage-mist gallery — fresh white-green, not cream / beige / grey */
+    --surface: 245 249 247;            /* #F5F9F7 */
+    --surface-dim: 220 232 226;
+    --surface-bright: 255 255 255;
+    --surface-container-lowest: 255 255 255;
+    --surface-container-low: 240 247 243;
+    --surface-container: 228 240 234;
+    --surface-container-high: 214 230 222;
+    --surface-container-highest: 198 218 208;
+    --surface-variant: 198 218 208;
+    --on-surface: 26 46 40;            /* deep forest ink */
+    --on-surface-variant: 61 90 76;    /* sage ink */
+    --outline: 122 158 140;
+    --outline-variant: 198 218 208;
     /* Deep emerald */
     --primary: 11 79 58;
-    --on-primary: 246 243 236;
-    --primary-container: 196 220 208;
+    --on-primary: 245 249 247;
+    --primary-container: 198 224 210;
     --on-primary-container: 8 48 36;
     /* Logo blue — rare highlights only */
     --secondary: 37 99 201;
     --on-secondary: 255 255 255;
     --secondary-container: 214 227 248;
-    /* Muted brass accent */
-    --brass: 176 141 87;
-    --on-brass: 19 24 27;
+    /* Antique brass */
+    --brass: 184 138 72;
+    --on-brass: 26 46 40;
     /* Deep forest contrast bands */
     --forest: 14 42 34;
-    --on-forest: 246 243 236;
-    --tertiary: 176 141 87;
+    --on-forest: 245 249 247;
+    --tertiary: 184 138 72;
     --error: 166 48 48;
     --inverse-surface: 14 42 34;
-    --inverse-on-surface: 246 243 236;
+    --inverse-on-surface: 245 249 247;
     --inverse-primary: 122 186 158;
     color-scheme: light;
   }
@@ -119,13 +119,18 @@
     position: fixed;
     inset: 0;
     z-index: 1;
-    opacity: 0.035;
+    opacity: 0.012;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .dark .paper-grain {
-    opacity: 0.04;
+    opacity: 0.02;
     mix-blend-mode: soft-light;
+  }
+
+  /* Wider editorial measure — fills large screens without feeling boxed */
+  .page-shell {
+    @apply mx-auto w-full max-w-[92rem] px-5 sm:px-8 md:px-10 lg:px-12;
   }
 
   /* Logo files include a white plate — multiply softens it on ivory; dark keeps a light backing */

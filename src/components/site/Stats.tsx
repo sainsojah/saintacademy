@@ -5,7 +5,7 @@ import { stats } from "@/lib/content";
 export function Stats() {
   return (
     <Reveal as="section" className="bg-forest text-on-forest">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-gutter-xl px-page-margin-mobile py-section-mobile sm:grid-cols-3 md:px-page-margin md:py-section">
+      <div className="page-shell grid grid-cols-1 gap-gutter-xl py-section-mobile sm:grid-cols-3 md:py-section">
         {stats.map((s) => (
           <div key={s.label} className="flex flex-col gap-gutter-sm border-t border-on-forest/15 pt-gutter-md">
             <CountUp

@@ -24,7 +24,7 @@ export function ServicePageView({ page: s }: { page: Page }) {
 
   return (
     <>
-      <section className="mx-auto max-w-7xl px-page-margin-mobile pb-section-mobile pt-gutter-lg md:px-page-margin md:pb-section md:pt-gutter-xl">
+      <section className="page-shell pb-section-mobile pt-gutter-lg md:pb-section md:pt-gutter-xl">
         <nav aria-label="Breadcrumb" className="mb-gutter-lg flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-variant">
           <Link to="/" className="hover:text-primary">
             Home
@@ -69,7 +69,7 @@ export function ServicePageView({ page: s }: { page: Page }) {
       </section>
 
       <Reveal as="section" id="included" className="border-y border-outline-variant bg-surface-container-lowest/65 py-section-mobile md:py-section">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-gutter-xl px-page-margin-mobile md:px-page-margin lg:grid-cols-2">
+        <div className="page-shell grid grid-cols-1 gap-gutter-xl lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Included" title="What you get." className="mb-gutter-lg" />
             <ul className="grid grid-cols-1 gap-gutter-sm font-body text-body-md text-on-surface sm:grid-cols-2">
@@ -96,7 +96,7 @@ export function ServicePageView({ page: s }: { page: Page }) {
 
       <Process steps={s.steps} tone="primary" title="How it works." />
 
-      <Reveal as="section" id="pricing" className="mx-auto max-w-7xl px-page-margin-mobile py-section-mobile md:px-page-margin md:py-section">
+      <Reveal as="section" id="pricing" className="page-shell py-section-mobile md:py-section">
         <SectionHeading eyebrow="Pricing" title={plan ? `${plan.name} package.` : "Scoped to your workflow."} />
         <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2 lg:grid-cols-3">
           {plan ? (
@@ -131,7 +131,7 @@ export function ServicePageView({ page: s }: { page: Page }) {
       </Reveal>
 
       <Reveal as="section" id="work" className="border-y border-outline-variant bg-surface-container-lowest/65 py-section-mobile md:py-section">
-        <div className="mx-auto max-w-7xl px-page-margin-mobile md:px-page-margin">
+        <div className="page-shell">
           <SectionHeading eyebrow="Related work" title="Built with this approach." />
           <div className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2">
             {s.work.map((k) => (
@@ -143,7 +143,7 @@ export function ServicePageView({ page: s }: { page: Page }) {
 
       <Faq items={s.faqs} title={`${s.name}: common questions.`} />
 
-      <Reveal as="section" className="mx-auto max-w-7xl px-page-margin-mobile pb-section-mobile md:px-page-margin md:pb-section">
+      <Reveal as="section" className="page-shell pb-section-mobile md:pb-section">
         <SectionHeading eyebrow="Also from Saint Enterprise" title="Other services." className="mb-gutter-lg" />
         <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
           {related.map((r) => {

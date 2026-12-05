@@ -60,7 +60,7 @@ export function Demo() {
   const r = replies[scenario];
 
   return (
-    <Reveal as="section" id="demo" className="mx-auto max-w-7xl px-page-margin-mobile py-section-mobile md:px-page-margin md:py-section">
+    <Reveal as="section" id="demo" className="page-shell py-section-mobile md:py-section">
       <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
         <div className="flex flex-col gap-gutter-md lg:col-span-5">
           <SectionHeading
@@ -110,7 +110,7 @@ export function Demo() {
               </div>
             </div>
 
-            <div ref={ref} aria-live="polite" className="flex min-h-80 flex-col gap-gutter-md bg-[#EFEAE2] p-gutter-md dark:bg-surface-container-low">
+            <div ref={ref} aria-live="polite" className="flex min-h-80 flex-col gap-gutter-md bg-[#EAF3EE] p-gutter-md dark:bg-surface-container-low">
               {stage >= 1 && (
                 <div className="max-w-[85%] animate-msg-in self-end rounded-2xl rounded-br-sm bg-[#DCF8C6] px-gutter-md py-2.5 shadow-sm dark:bg-primary/25">
                   <p className="font-body text-body-md text-on-surface">[Leaf photo]</p>
