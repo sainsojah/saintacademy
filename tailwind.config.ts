@@ -2,9 +2,9 @@ import type { Config } from "tailwindcss";
 import animate from "tailwindcss-animate";
 
 /**
- * Saint Enterprise design system -> Tailwind.
+ * Saint Enterprise design system → Tailwind.
  * Colour tokens are CSS variables (see src/index.css) so light/dark swap
- * without touching components. Names mirror the Stitch tokens.
+ * without touching components.
  */
 const c = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
@@ -15,7 +15,6 @@ export default {
     container: { center: true, padding: "1rem", screens: { "2xl": "1280px" } },
     extend: {
       colors: {
-        // Stitch / Material-style tokens
         surface: c("surface"),
         "surface-dim": c("surface-dim"),
         "surface-bright": c("surface-bright"),
@@ -34,14 +33,18 @@ export default {
         "on-primary-container": c("on-primary-container"),
         "on-secondary": c("on-secondary"),
         "secondary-container": c("secondary-container"),
+        brass: c("brass"),
+        "on-brass": c("on-brass"),
+        forest: c("forest"),
+        "on-forest": c("on-forest"),
         tertiary: c("tertiary"),
         error: c("error"),
         "inverse-surface": c("inverse-surface"),
         "inverse-on-surface": c("inverse-on-surface"),
         "inverse-primary": c("inverse-primary"),
-        brand: "#10B981",
+        brand: "#0B4F3A",
+        "logo-blue": "#2563C9",
 
-        // shadcn/ui aliases
         background: c("surface"),
         foreground: c("on-surface"),
         border: c("outline-variant"),
@@ -52,7 +55,7 @@ export default {
         muted: { DEFAULT: c("surface-container"), foreground: c("on-surface-variant") },
         accent: { DEFAULT: c("surface-container-high"), foreground: c("on-surface") },
         destructive: { DEFAULT: c("error"), foreground: c("on-primary") },
-        card: { DEFAULT: c("surface-container-low"), foreground: c("on-surface") },
+        card: { DEFAULT: c("surface-container-lowest"), foreground: c("on-surface") },
         popover: { DEFAULT: c("surface-container-lowest"), foreground: c("on-surface") },
       },
       borderRadius: { sm: "4px", DEFAULT: "8px", md: "12px", lg: "16px", xl: "24px", full: "9999px" },
@@ -62,36 +65,36 @@ export default {
         "gutter-md": "16px",
         "gutter-lg": "24px",
         "gutter-xl": "32px",
-        section: "64px",
-        "section-mobile": "48px",
+        section: "88px",
+        "section-mobile": "56px",
         "page-margin": "24px",
         "page-margin-mobile": "16px",
       },
       fontFamily: {
-        display: ['"Space Grotesk"', "system-ui", "sans-serif"],
-        headline: ['"Space Grotesk"', "system-ui", "sans-serif"],
-        title: ['"Space Grotesk"', "system-ui", "sans-serif"],
-        body: ["Ubuntu", "system-ui", "sans-serif"],
-        label: ["Ubuntu", "system-ui", "sans-serif"],
-        mono: ['"Space Mono"', "ui-monospace", "monospace"],
+        display: ['"Fraunces"', "Georgia", "serif"],
+        headline: ['"Fraunces"', "Georgia", "serif"],
+        title: ['"Inter"', "system-ui", "sans-serif"],
+        body: ['"Inter"', "system-ui", "sans-serif"],
+        label: ['"Inter"', "system-ui", "sans-serif"],
+        mono: ['"Inter"', "ui-monospace", "monospace"],
       },
       fontSize: {
-        "display-lg": ["56px", { lineHeight: "62px", letterSpacing: "-1.2px", fontWeight: "700" }],
-        "display-lg-mobile": ["32px", { lineHeight: "38px", letterSpacing: "-0.6px", fontWeight: "700" }],
-        "display-md": ["44px", { lineHeight: "50px", letterSpacing: "-0.8px", fontWeight: "700" }],
-        "display-md-mobile": ["28px", { lineHeight: "34px", letterSpacing: "-0.4px", fontWeight: "700" }],
-        "headline-lg": ["36px", { lineHeight: "42px", letterSpacing: "-0.5px", fontWeight: "600" }],
-        "headline-lg-mobile": ["26px", { lineHeight: "32px", letterSpacing: "-0.3px", fontWeight: "600" }],
-        "headline-md": ["24px", { lineHeight: "30px", letterSpacing: "-0.2px", fontWeight: "600" }],
-        "title-lg": ["20px", { lineHeight: "26px", letterSpacing: "-0.1px", fontWeight: "600" }],
-        "title-md": ["16px", { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" }],
-        "body-lg": ["17px", { lineHeight: "27px", letterSpacing: "0px", fontWeight: "400" }],
-        "body-md": ["15px", { lineHeight: "23px", letterSpacing: "0px", fontWeight: "400" }],
-        "body-sm": ["13px", { lineHeight: "19px", letterSpacing: "0.1px", fontWeight: "400" }],
-        "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.2px", fontWeight: "500" }],
-        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.4px", fontWeight: "500" }],
-        "mono-lg": ["28px", { lineHeight: "34px", letterSpacing: "-0.5px", fontWeight: "700" }],
-        "mono-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.8px", fontWeight: "400" }],
+        "display-lg": ["clamp(2.75rem, 5vw, 4.25rem)", { lineHeight: "1.05", letterSpacing: "-0.03em", fontWeight: "560" }],
+        "display-lg-mobile": ["2.25rem", { lineHeight: "1.1", letterSpacing: "-0.025em", fontWeight: "560" }],
+        "display-md": ["clamp(2.25rem, 3.5vw, 3.25rem)", { lineHeight: "1.1", letterSpacing: "-0.025em", fontWeight: "560" }],
+        "display-md-mobile": ["1.875rem", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "560" }],
+        "headline-lg": ["clamp(1.75rem, 2.5vw, 2.5rem)", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "520" }],
+        "headline-lg-mobile": ["1.625rem", { lineHeight: "1.2", letterSpacing: "-0.015em", fontWeight: "520" }],
+        "headline-md": ["1.375rem", { lineHeight: "1.25", letterSpacing: "-0.015em", fontWeight: "520" }],
+        "title-lg": ["1.25rem", { lineHeight: "1.35", letterSpacing: "-0.01em", fontWeight: "600" }],
+        "title-md": ["1rem", { lineHeight: "1.4", letterSpacing: "0", fontWeight: "600" }],
+        "body-lg": ["1.0625rem", { lineHeight: "1.65", letterSpacing: "0", fontWeight: "400" }],
+        "body-md": ["0.9375rem", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
+        "body-sm": ["0.8125rem", { lineHeight: "1.5", letterSpacing: "0.01em", fontWeight: "400" }],
+        "label-lg": ["0.875rem", { lineHeight: "1.4", letterSpacing: "0.01em", fontWeight: "500" }],
+        "label-sm": ["0.75rem", { lineHeight: "1.35", letterSpacing: "0.04em", fontWeight: "500" }],
+        "mono-lg": ["1.75rem", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+        "mono-sm": ["0.6875rem", { lineHeight: "1.35", letterSpacing: "0.12em", fontWeight: "500" }],
       },
       transitionDuration: { "state-change": "150ms", "card-hover": "280ms", "surface-enter": "500ms" },
       transitionTimingFunction: {
@@ -105,6 +108,11 @@ export default {
         "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
         "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
         dot: { "0%,80%,100%": { opacity: "0.3" }, "40%": { opacity: "1" } },
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
+        "wa-pulse": {
+          "0%, 100%": { boxShadow: "0 0 0 0 rgb(11 79 58 / 0.35)" },
+          "50%": { boxShadow: "0 0 0 10px rgb(11 79 58 / 0)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 500ms cubic-bezier(0.22,1,0.36,1) both",
@@ -112,6 +120,8 @@ export default {
         "accordion-down": "accordion-down 280ms cubic-bezier(0.22,1,0.36,1)",
         "accordion-up": "accordion-up 220ms cubic-bezier(0.22,1,0.36,1)",
         dot: "dot 1.2s infinite",
+        marquee: "marquee 40s linear infinite",
+        "wa-pulse": "wa-pulse 2.4s ease-in-out infinite",
       },
     },
   },

@@ -1,3 +1,4 @@
+import { WA } from "./messages";
 import { wa } from "./site";
 import { faqBank, plans, SERVICE_OPTIONS } from "./content";
 
@@ -39,7 +40,7 @@ export const servicePages: ServicePage[] = [
       { q: "Can visitors contact us on WhatsApp?", a: "Yes. Buttons and enquiry forms can open WhatsApp with the visitor’s message ready to send. A chatbot can be added later." },
       faqBank.own, faqBank.excluded,
     ],
-    work: ["fbk"], contactService: SERVICE_OPTIONS[0], waMessage: "Hi Saint Enterprise, I would like the $80 website package.",
+    work: ["fbk"], contactService: SERVICE_OPTIONS[0], waMessage: WA.website,
     related: ["whatsapp-chatbot-zimbabwe", "business-software-zimbabwe"],
   },
   {
@@ -65,7 +66,7 @@ export const servicePages: ServicePage[] = [
       { q: "Can it connect to our spreadsheet or CRM?", a: "Yes. Leads and bookings can sync to Google Sheets, a CRM or email notifications." },
       faqBank.live, faqBank.own, faqBank.excluded,
     ],
-    work: ["tobacco", "zimsec"], contactService: SERVICE_OPTIONS[1], waMessage: "Hi Saint Enterprise, I would like the $150 WhatsApp chatbot package.",
+    work: ["tobacco", "zimsec"], contactService: SERVICE_OPTIONS[1], waMessage: WA.chatbot,
     related: ["website-design-zimbabwe", "business-software-zimbabwe"],
   },
   {
@@ -92,7 +93,7 @@ export const servicePages: ServicePage[] = [
       { q: "How long does a project take?", a: "It depends on the scope. We agree a timeline during the consultation." },
       faqBank.excluded,
     ],
-    work: ["truckana"], contactService: SERVICE_OPTIONS[4], waMessage: "Hi Saint Enterprise, I would like to discuss custom operational software.",
+    work: ["truckana"], contactService: SERVICE_OPTIONS[4], waMessage: WA.software,
     related: ["website-design-zimbabwe", "whatsapp-chatbot-zimbabwe"],
   },
 ];
