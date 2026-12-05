@@ -7,7 +7,7 @@ export function Faq({ items, title = "Questions that usually come first." }: { i
     <Reveal as="section" id="faq" className="mx-auto max-w-7xl px-page-margin-mobile py-section-mobile md:px-page-margin md:py-section">
       <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionHeading className="mb-0" eyebrow="FAQ" title={title} />
+          <SectionHeading className="mb-0" index="07" eyebrow="FAQ" title={title} />
         </div>
         <div className="lg:col-span-8">
           <Accordion type="single" collapsible defaultValue="q0" className="flex flex-col gap-gutter-sm">

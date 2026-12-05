@@ -4,30 +4,33 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Stitch button set: primary / secondary / tonal / outline / ghost / link.
- * Colour shifts on hover, a slight press on click; arrows nudge via `group/btn`.
+ * Primary: solid emerald + ivory text, brass hairline on hover.
+ * Rounded-full pills for a premium agency feel.
  */
 const buttonVariants = cva(
-  "group/btn inline-flex items-center justify-center gap-gutter-sm whitespace-nowrap rounded font-body font-medium " +
-    "transition-[transform,background-color,border-color,color,opacity] duration-state-change ease-state-change " +
+  "group/btn inline-flex items-center justify-center gap-gutter-sm whitespace-nowrap rounded-full font-body font-medium " +
+    "transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-state-change ease-state-change " +
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface " +
     "active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-primary text-on-primary hover:bg-primary/90",
+        default:
+          "bg-primary text-on-primary hover:bg-primary/90 hover:shadow-[inset_0_0_0_1px_rgb(var(--brass)/0.55)]",
         secondary:
-          "bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high hover:border-primary/60",
+          "bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-brass/70 hover:bg-surface-bright",
         tonal:
-          "bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container-highest",
+          "bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary/50 hover:bg-surface-container",
         outline: "border border-outline-variant bg-transparent text-on-surface hover:border-primary hover:text-primary",
         ghost: "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface",
-        link: "text-primary underline-offset-4 hover:underline px-0",
+        link: "text-primary underline-offset-4 hover:underline px-0 rounded-none",
+        forest:
+          "bg-on-forest text-forest hover:bg-on-forest/90 hover:shadow-[inset_0_0_0_1px_rgb(var(--brass)/0.55)]",
       },
       size: {
-        sm: "px-3 py-1.5 text-label-sm",
-        md: "px-gutter-md py-2.5 text-label-lg",
-        lg: "px-gutter-lg py-3.5 text-label-lg",
+        sm: "px-3.5 py-1.5 text-label-sm",
+        md: "px-5 py-2.5 text-label-lg",
+        lg: "px-6 py-3.5 text-label-lg",
         icon: "h-9 w-9",
       },
     },
