@@ -10,11 +10,12 @@ type Node = {
   kind: "dot" | "page";
   rot: number;
   vr: number;
+  size: number;
 };
 
 /**
- * Premium light network: floating page cards + interconnecting nodes.
- * Clean ivory base — no grey radial washes. Pointer brightens nearby links.
+ * Soft sage-mist gallery base + clearly visible floating pages
+ * and interconnecting emerald/brass nodes. No cream, no grey wash.
  */
 export function Background() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -41,19 +42,21 @@ export function Background() {
 
     const seed = () => {
       const area = w * h;
-      const density = lowPower || w < 768 ? 0.000018 : 0.000028;
-      const count = Math.max(18, Math.min(56, Math.floor(area * density)));
+      // Denser field so the animation reads clearly (not a flat color slab)
+      const density = lowPower || w < 768 ? 0.000032 : 0.000048;
+      const count = Math.max(28, Math.min(72, Math.floor(area * density)));
       nodes = Array.from({ length: count }, (_, i) => {
-        const kind: Node["kind"] = i % 7 === 0 ? "page" : "dot";
+        const kind: Node["kind"] = i % 5 === 0 ? "page" : "dot";
         return {
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.18,
-          vy: (Math.random() - 0.5) * 0.18,
-          r: kind === "page" ? 0 : 1.2 + Math.random() * 1.6,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: kind === "page" ? 0 : 1.6 + Math.random() * 2.2,
           kind,
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.004,
+          rot: (Math.random() - 0.5) * 0.35,
+          vr: (Math.random() - 0.5) * 0.006,
+          size: 0.85 + Math.random() * 0.55,
         };
       });
     };
@@ -71,32 +74,45 @@ export function Background() {
     };
 
     const fillBase = () => {
-      // Champagne parchment — warm, never grey
-      ctx.fillStyle = isDark() ? "#0E1A17" : "#FFF8F0";
+      // Soft sage-mist white — fresh, not cream / beige / grey
+      ctx.fillStyle = isDark() ? "#0E1A17" : "#F5F9F7";
       ctx.fillRect(0, 0, w, h);
     };
 
-    const linkDist = () => Math.min(180, Math.max(110, Math.min(w, h) * 0.18));
+    const linkDist = () => Math.min(210, Math.max(130, Math.min(w, h) * 0.22));
 
     const drawPage = (n: Node, dark: boolean) => {
-      const pw = 28;
-      const ph = 36;
+      const pw = 36 * n.size;
+      const ph = 46 * n.size;
       ctx.save();
       ctx.translate(n.x, n.y);
       ctx.rotate(n.rot);
-      ctx.fillStyle = dark ? "rgba(255,248,240,0.05)" : "rgba(255,252,248,0.85)";
-      ctx.strokeStyle = dark ? "rgba(196,164,110,0.35)" : "rgba(184,138,72,0.45)";
-      ctx.lineWidth = 1;
-      roundRect(ctx, -pw / 2, -ph / 2, pw, ph, 3);
+      // Soft shadow so pages float
+      if (!dark) {
+        ctx.fillStyle = "rgba(11,79,58,0.08)";
+        roundRect(ctx, -pw / 2 + 2, -ph / 2 + 3, pw, ph, 4);
+        ctx.fill();
+      }
+      ctx.fillStyle = dark ? "rgba(20,40,34,0.55)" : "rgba(255,255,255,0.92)";
+      ctx.strokeStyle = dark ? "rgba(196,164,110,0.45)" : "rgba(11,79,58,0.35)";
+      ctx.lineWidth = 1.25;
+      roundRect(ctx, -pw / 2, -ph / 2, pw, ph, 4);
       ctx.fill();
       ctx.stroke();
-      // hairline “lines” on the page — warm cocoa, not grey
-      ctx.strokeStyle = dark ? "rgba(255,248,240,0.14)" : "rgba(92,74,55,0.22)";
+      // Title bar accent
+      ctx.fillStyle = dark ? "rgba(122,186,158,0.25)" : "rgba(11,79,58,0.1)";
+      roundRect(ctx, -pw / 2, -ph / 2, pw, 8, 4);
+      ctx.fill();
+      ctx.fillRect(-pw / 2, -ph / 2 + 4, pw, 4);
+      // Content lines — emerald, not grey
+      ctx.strokeStyle = dark ? "rgba(196,164,110,0.35)" : "rgba(11,79,58,0.28)";
+      ctx.lineWidth = 1;
       ctx.beginPath();
       for (let i = 0; i < 4; i++) {
-        const yy = -ph / 2 + 8 + i * 6;
-        ctx.moveTo(-pw / 2 + 5, yy);
-        ctx.lineTo(pw / 2 - 5, yy);
+        const yy = -ph / 2 + 14 + i * 7;
+        const end = i === 3 ? pw * 0.2 : pw / 2 - 6;
+        ctx.moveTo(-pw / 2 + 6, yy);
+        ctx.lineTo(end, yy);
       }
       ctx.stroke();
       ctx.restore();
@@ -105,46 +121,44 @@ export function Background() {
     const draw = () => {
       if (!running) return;
       const dark = isDark();
-      pointer.x += (pointer.tx - pointer.x) * 0.12;
-      pointer.y += (pointer.ty - pointer.y) * 0.12;
+      pointer.x += (pointer.tx - pointer.x) * 0.14;
+      pointer.y += (pointer.ty - pointer.y) * 0.14;
 
       fillBase();
 
       const maxD = linkDist();
       const maxD2 = maxD * maxD;
 
-      // Drift + soft pointer attraction
       for (const n of nodes) {
         if (pointer.active) {
           const dx = pointer.x - n.x;
           const dy = pointer.y - n.y;
           const d2 = dx * dx + dy * dy;
-          if (d2 < 220 * 220 && d2 > 1) {
-            const f = 0.00035;
-            n.vx += dx * f;
-            n.vy += dy * f;
+          if (d2 < 260 * 260 && d2 > 1) {
+            n.vx += dx * 0.00045;
+            n.vy += dy * 0.00045;
           }
         }
         n.x += n.vx;
         n.y += n.vy;
         n.rot += n.vr;
-        n.vx *= 0.995;
-        n.vy *= 0.995;
-        // Idle drift so the field never freezes
-        n.vx += (Math.random() - 0.5) * 0.008;
-        n.vy += (Math.random() - 0.5) * 0.008;
+        n.vx *= 0.994;
+        n.vy *= 0.994;
+        n.vx += (Math.random() - 0.5) * 0.012;
+        n.vy += (Math.random() - 0.5) * 0.012;
         const speed = Math.hypot(n.vx, n.vy);
-        if (speed > 0.45) {
-          n.vx = (n.vx / speed) * 0.45;
-          n.vy = (n.vy / speed) * 0.45;
+        const cap = n.kind === "page" ? 0.55 : 0.65;
+        if (speed > cap) {
+          n.vx = (n.vx / speed) * cap;
+          n.vy = (n.vy / speed) * cap;
         }
-        if (n.x < -40) n.x = w + 40;
-        if (n.x > w + 40) n.x = -40;
-        if (n.y < -40) n.y = h + 40;
-        if (n.y > h + 40) n.y = -40;
+        if (n.x < -50) n.x = w + 50;
+        if (n.x > w + 50) n.x = -50;
+        if (n.y < -50) n.y = h + 50;
+        if (n.y > h + 50) n.y = -50;
       }
 
-      // Connections
+      // Connections first (under nodes)
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const a = nodes[i];
@@ -154,25 +168,24 @@ export function Background() {
           const d2 = dx * dx + dy * dy;
           if (d2 > maxD2) continue;
           const d = Math.sqrt(d2);
-          let alpha = (1 - d / maxD) * (dark ? 0.28 : 0.22);
+          let alpha = (1 - d / maxD) * (dark ? 0.4 : 0.38);
 
           if (pointer.active) {
             const mx = (a.x + b.x) / 2;
             const my = (a.y + b.y) / 2;
             const pd = Math.hypot(pointer.x - mx, pointer.y - my);
-            if (pd < 160) alpha += (1 - pd / 160) * 0.35;
+            if (pd < 180) alpha += (1 - pd / 180) * 0.45;
           }
 
           const nearPage = a.kind === "page" || b.kind === "page";
-          // Emerald + brass only — never cool grey
           ctx.strokeStyle = dark
             ? nearPage
               ? `rgba(196,164,110,${alpha})`
               : `rgba(122,186,158,${alpha})`
             : nearPage
-              ? `rgba(184,138,72,${Math.min(1, alpha + 0.08)})`
-              : `rgba(11,79,58,${Math.min(1, alpha + 0.06)})`;
-          ctx.lineWidth = nearPage ? 1.15 : 0.9;
+              ? `rgba(184,138,72,${alpha})`
+              : `rgba(11,79,58,${alpha})`;
+          ctx.lineWidth = nearPage ? 1.35 : 1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -180,7 +193,6 @@ export function Background() {
         }
       }
 
-      // Nodes / pages
       for (const n of nodes) {
         if (n.kind === "page") {
           drawPage(n, dark);
@@ -188,14 +200,22 @@ export function Background() {
           let boost = 0;
           if (pointer.active) {
             const pd = Math.hypot(pointer.x - n.x, pointer.y - n.y);
-            if (pd < 120) boost = (1 - pd / 120) * 0.45;
+            if (pd < 140) boost = (1 - pd / 140) * 0.55;
           }
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r + boost * 1.2, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, n.r + boost * 1.6, 0, Math.PI * 2);
           ctx.fillStyle = dark
-            ? `rgba(122,186,158,${0.4 + boost})`
-            : `rgba(11,79,58,${0.42 + boost})`;
+            ? `rgba(122,186,158,${0.55 + boost})`
+            : `rgba(11,79,58,${0.55 + boost})`;
           ctx.fill();
+          // Tiny brass ring on boosted nodes
+          if (boost > 0.15) {
+            ctx.strokeStyle = dark ? `rgba(196,164,110,${0.5 + boost})` : `rgba(184,138,72,${0.45 + boost})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r + 3 + boost * 2, 0, Math.PI * 2);
+            ctx.stroke();
+          }
         }
       }
 
@@ -225,13 +245,27 @@ export function Background() {
     resize();
     if (reduced) {
       fillBase();
-      // Static sparse constellation for reduced motion
       const dark = isDark();
-      ctx.fillStyle = dark ? "rgba(122,186,158,0.25)" : "rgba(11,79,58,0.2)";
-      for (let i = 0; i < 24; i++) {
-        ctx.beginPath();
-        ctx.arc(Math.random() * w, Math.random() * h, 1.5, 0, Math.PI * 2);
-        ctx.fill();
+      // Static pages + nodes so reduced-motion still feels designed
+      for (let i = 0; i < 8; i++) {
+        const n: Node = {
+          x: (w * (i + 1)) / 9,
+          y: h * (0.25 + (i % 3) * 0.22),
+          vx: 0,
+          vy: 0,
+          r: 2,
+          kind: i % 2 === 0 ? "page" : "dot",
+          rot: -0.08 + (i % 3) * 0.06,
+          vr: 0,
+          size: 1,
+        };
+        if (n.kind === "page") drawPage(n, dark);
+        else {
+          ctx.fillStyle = dark ? "rgba(122,186,158,0.5)" : "rgba(11,79,58,0.5)";
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     } else {
       raf = requestAnimationFrame(draw);
@@ -243,9 +277,7 @@ export function Background() {
     document.addEventListener("visibilitychange", onVisibility);
 
     const mo = new MutationObserver(() => {
-      if (reduced) {
-        fillBase();
-      }
+      if (reduced) fillBase();
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 

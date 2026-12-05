@@ -5,23 +5,23 @@
 /* ---------- Saint Enterprise tokens (RGB triplets so /opacity works) ---------- */
 @layer base {
   :root {
-    /* Warm parchment — no cool greys */
-    --surface: 255 248 240;            /* #FFF8F0 champagne parchment */
-    --surface-dim: 242 228 208;
-    --surface-bright: 255 252 248;
-    --surface-container-lowest: 255 253 249;
-    --surface-container-low: 255 246 236;
-    --surface-container: 250 236 220;
-    --surface-container-high: 244 226 204;
-    --surface-container-highest: 236 214 186;
-    --surface-variant: 236 214 186;
-    --on-surface: 36 28 22;            /* warm espresso ink */
-    --on-surface-variant: 92 74 55;    /* warm cocoa, not grey */
-    --outline: 176 148 112;            /* sand-brass */
-    --outline-variant: 232 212 184;    /* warm sand hairlines */
+    /* Soft sage-mist gallery — fresh white-green, not cream / beige / grey */
+    --surface: 245 249 247;            /* #F5F9F7 */
+    --surface-dim: 220 232 226;
+    --surface-bright: 255 255 255;
+    --surface-container-lowest: 255 255 255;
+    --surface-container-low: 240 247 243;
+    --surface-container: 228 240 234;
+    --surface-container-high: 214 230 222;
+    --surface-container-highest: 198 218 208;
+    --surface-variant: 198 218 208;
+    --on-surface: 26 46 40;            /* deep forest ink */
+    --on-surface-variant: 61 90 76;    /* sage ink */
+    --outline: 122 158 140;
+    --outline-variant: 198 218 208;
     /* Deep emerald */
     --primary: 11 79 58;
-    --on-primary: 255 248 240;
+    --on-primary: 245 249 247;
     --primary-container: 198 224 210;
     --on-primary-container: 8 48 36;
     /* Logo blue — rare highlights only */
@@ -30,14 +30,14 @@
     --secondary-container: 214 227 248;
     /* Antique brass */
     --brass: 184 138 72;
-    --on-brass: 36 28 22;
+    --on-brass: 26 46 40;
     /* Deep forest contrast bands */
     --forest: 14 42 34;
-    --on-forest: 255 248 240;
+    --on-forest: 245 249 247;
     --tertiary: 184 138 72;
     --error: 166 48 48;
     --inverse-surface: 14 42 34;
-    --inverse-on-surface: 255 248 240;
+    --inverse-on-surface: 245 249 247;
     --inverse-primary: 122 186 158;
     color-scheme: light;
   }
@@ -119,12 +119,12 @@
     position: fixed;
     inset: 0;
     z-index: 1;
-    opacity: 0.018;
+    opacity: 0.012;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .dark .paper-grain {
-    opacity: 0.025;
+    opacity: 0.02;
     mix-blend-mode: soft-light;
   }
 
