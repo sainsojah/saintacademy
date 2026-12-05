@@ -97,7 +97,7 @@ export function Work() {
   const list = [projects.fbk, projects.truckana, projects.tobacco, projects.zimsec];
   return (
     <Reveal as="section" id="work" className="border-y border-outline-variant bg-surface-container-lowest/65 py-section-mobile md:py-section">
-      <div className="mx-auto max-w-7xl px-page-margin-mobile md:px-page-margin">
+      <div className="page-shell">
         <SectionHeading
           index="04"
           eyebrow="Selected work"

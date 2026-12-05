@@ -60,7 +60,7 @@ export function Demo() {
   const r = replies[scenario];
 
   return (
-    <Reveal as="section" id="demo" className="mx-auto max-w-7xl px-page-margin-mobile py-section-mobile md:px-page-margin md:py-section">
+    <Reveal as="section" id="demo" className="page-shell py-section-mobile md:py-section">
       <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
         <div className="flex flex-col gap-gutter-md lg:col-span-5">
           <SectionHeading

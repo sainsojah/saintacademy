@@ -1,10 +1,20 @@
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/hooks/use-scroll";
 
+type Node = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  kind: "dot" | "page";
+  rot: number;
+  vr: number;
+};
+
 /**
- * Soft flowing ivory / sage / brass gradient (option a).
- * Kept very subtle so copy stays fully legible. Canvas-only, capped DPR,
- * paused when hidden, static fallback for reduced motion.
+ * Premium light network: floating page cards + interconnecting nodes.
+ * Clean ivory base — no grey radial washes. Pointer brightens nearby links.
  */
 export function Background() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -21,16 +31,35 @@ export function Background() {
     let w = 0;
     let h = 0;
     let dpr = 1;
-    const pointer = { x: 0.5, y: 0.4, tx: 0.5, ty: 0.4 };
-    let t0 = performance.now();
+    const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
+    let nodes: Node[] = [];
     const lowPower =
       (navigator as Navigator & { deviceMemory?: number }).deviceMemory !== undefined &&
       ((navigator as Navigator & { deviceMemory?: number }).deviceMemory || 8) <= 4;
 
     const isDark = () => document.documentElement.classList.contains("dark");
 
+    const seed = () => {
+      const area = w * h;
+      const density = lowPower || w < 768 ? 0.000018 : 0.000028;
+      const count = Math.max(18, Math.min(56, Math.floor(area * density)));
+      nodes = Array.from({ length: count }, (_, i) => {
+        const kind: Node["kind"] = i % 7 === 0 ? "page" : "dot";
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: (Math.random() - 0.5) * 0.18,
+          r: kind === "page" ? 0 : 1.2 + Math.random() * 1.6,
+          kind,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.004,
+        };
+      });
+    };
+
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, lowPower || w < 768 ? 1 : 1.25);
+      dpr = Math.min(window.devicePixelRatio || 1, lowPower || window.innerWidth < 768 ? 1 : 1.5);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = Math.floor(w * dpr);
@@ -38,78 +67,148 @@ export function Background() {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
     };
 
-    const paintStatic = () => {
-      const dark = isDark();
-      const g = ctx.createLinearGradient(0, 0, w, h);
-      if (dark) {
-        g.addColorStop(0, "#0E1A17");
-        g.addColorStop(1, "#14231F");
-      } else {
-        g.addColorStop(0, "#F6F3EC");
-        g.addColorStop(1, "#F3F0E7");
-      }
-      ctx.fillStyle = g;
+    const fillBase = () => {
+      ctx.fillStyle = isDark() ? "#0E1A17" : "#FCFAF5";
       ctx.fillRect(0, 0, w, h);
     };
 
-    const draw = (now: number) => {
+    const linkDist = () => Math.min(180, Math.max(110, Math.min(w, h) * 0.18));
+
+    const drawPage = (n: Node, dark: boolean) => {
+      const pw = 28;
+      const ph = 36;
+      ctx.save();
+      ctx.translate(n.x, n.y);
+      ctx.rotate(n.rot);
+      ctx.fillStyle = dark ? "rgba(246,243,236,0.04)" : "rgba(252,251,248,0.72)";
+      ctx.strokeStyle = dark ? "rgba(176,141,87,0.28)" : "rgba(11,79,58,0.18)";
+      ctx.lineWidth = 1;
+      roundRect(ctx, -pw / 2, -ph / 2, pw, ph, 3);
+      ctx.fill();
+      ctx.stroke();
+      // hairline “lines” on the page
+      ctx.strokeStyle = dark ? "rgba(246,243,236,0.12)" : "rgba(74,82,87,0.18)";
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const yy = -ph / 2 + 8 + i * 6;
+        ctx.moveTo(-pw / 2 + 5, yy);
+        ctx.lineTo(pw / 2 - 5, yy);
+      }
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const draw = () => {
       if (!running) return;
       const dark = isDark();
-      pointer.x += (pointer.tx - pointer.x) * 0.05;
-      pointer.y += (pointer.ty - pointer.y) * 0.05;
-      const t = (now - t0) * 0.00008;
+      pointer.x += (pointer.tx - pointer.x) * 0.12;
+      pointer.y += (pointer.ty - pointer.y) * 0.12;
 
-      const base = ctx.createLinearGradient(0, 0, w, h);
-      if (dark) {
-        base.addColorStop(0, "#0E1A17");
-        base.addColorStop(0.55, "#12201C");
-        base.addColorStop(1, "#14231F");
-      } else {
-        base.addColorStop(0, "#F6F3EC");
-        base.addColorStop(0.5, "#F5F2EA");
-        base.addColorStop(1, "#F3F0E7");
+      fillBase();
+
+      const maxD = linkDist();
+      const maxD2 = maxD * maxD;
+
+      // Drift + soft pointer attraction
+      for (const n of nodes) {
+        if (pointer.active) {
+          const dx = pointer.x - n.x;
+          const dy = pointer.y - n.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 220 * 220 && d2 > 1) {
+            const f = 0.00035;
+            n.vx += dx * f;
+            n.vy += dy * f;
+          }
+        }
+        n.x += n.vx;
+        n.y += n.vy;
+        n.rot += n.vr;
+        n.vx *= 0.995;
+        n.vy *= 0.995;
+        // Idle drift so the field never freezes
+        n.vx += (Math.random() - 0.5) * 0.008;
+        n.vy += (Math.random() - 0.5) * 0.008;
+        const speed = Math.hypot(n.vx, n.vy);
+        if (speed > 0.45) {
+          n.vx = (n.vx / speed) * 0.45;
+          n.vy = (n.vy / speed) * 0.45;
+        }
+        if (n.x < -40) n.x = w + 40;
+        if (n.x > w + 40) n.x = -40;
+        if (n.y < -40) n.y = h + 40;
+        if (n.y > h + 40) n.y = -40;
       }
-      ctx.fillStyle = base;
-      ctx.fillRect(0, 0, w, h);
 
-      // Very soft silk washes — opacity kept low to avoid muddy grey blobs
-      const blobs = dark
-        ? [
-            { cx: 0.22 + Math.sin(t) * 0.03, cy: 0.28, r: 0.45, c: "rgba(11,79,58,0.07)" },
-            { cx: 0.78 + Math.cos(t * 0.7) * 0.025, cy: 0.68, r: 0.4, c: "rgba(176,141,87,0.04)" },
-          ]
-        : [
-            { cx: 0.18 + Math.sin(t) * 0.025, cy: 0.18, r: 0.5, c: "rgba(196,220,208,0.12)" },
-            { cx: 0.82 + Math.cos(t * 0.7) * 0.02, cy: 0.78, r: 0.45, c: "rgba(214,196,160,0.08)" },
-          ];
+      // Connections
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i];
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > maxD2) continue;
+          const d = Math.sqrt(d2);
+          let alpha = (1 - d / maxD) * (dark ? 0.28 : 0.22);
 
-      for (const b of blobs) {
-        const px = (b.cx + (pointer.x - 0.5) * 0.05) * w;
-        const py = (b.cy + (pointer.y - 0.5) * 0.05) * h;
-        const radius = Math.max(w, h) * b.r;
-        const g = ctx.createRadialGradient(px, py, 0, px, py, radius);
-        g.addColorStop(0, b.c);
-        g.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, w, h);
+          if (pointer.active) {
+            const mx = (a.x + b.x) / 2;
+            const my = (a.y + b.y) / 2;
+            const pd = Math.hypot(pointer.x - mx, pointer.y - my);
+            if (pd < 160) alpha += (1 - pd / 160) * 0.35;
+          }
+
+          const nearPage = a.kind === "page" || b.kind === "page";
+          ctx.strokeStyle = dark
+            ? nearPage
+              ? `rgba(196,164,110,${alpha * 0.9})`
+              : `rgba(122,186,158,${alpha})`
+            : nearPage
+              ? `rgba(176,141,87,${alpha})`
+              : `rgba(11,79,58,${alpha})`;
+          ctx.lineWidth = nearPage ? 1.1 : 0.8;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
       }
 
-      const gx = pointer.x * w;
-      const gy = pointer.y * h;
-      const glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.min(w, h) * 0.22);
-      glow.addColorStop(0, dark ? "rgba(122,186,158,0.05)" : "rgba(252,251,248,0.35)");
-      glow.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, w, h);
+      // Nodes / pages
+      for (const n of nodes) {
+        if (n.kind === "page") {
+          drawPage(n, dark);
+        } else {
+          let boost = 0;
+          if (pointer.active) {
+            const pd = Math.hypot(pointer.x - n.x, pointer.y - n.y);
+            if (pd < 120) boost = (1 - pd / 120) * 0.45;
+          }
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r + boost * 1.2, 0, Math.PI * 2);
+          ctx.fillStyle = dark
+            ? `rgba(122,186,158,${0.35 + boost})`
+            : `rgba(11,79,58,${0.28 + boost})`;
+          ctx.fill();
+        }
+      }
 
       raf = requestAnimationFrame(draw);
     };
 
     const onMove = (e: PointerEvent) => {
-      pointer.tx = e.clientX / Math.max(w, 1);
-      pointer.ty = e.clientY / Math.max(h, 1);
+      pointer.tx = e.clientX;
+      pointer.ty = e.clientY;
+      pointer.active = true;
+    };
+    const onLeave = () => {
+      pointer.active = false;
+      pointer.tx = -9999;
+      pointer.ty = -9999;
     };
     const onVisibility = () => {
       if (document.hidden) {
@@ -117,21 +216,34 @@ export function Background() {
         cancelAnimationFrame(raf);
       } else if (!reduced) {
         running = true;
-        t0 = performance.now();
         raf = requestAnimationFrame(draw);
       }
     };
 
     resize();
-    if (reduced) paintStatic();
-    else raf = requestAnimationFrame(draw);
+    if (reduced) {
+      fillBase();
+      // Static sparse constellation for reduced motion
+      const dark = isDark();
+      ctx.fillStyle = dark ? "rgba(122,186,158,0.25)" : "rgba(11,79,58,0.2)";
+      for (let i = 0; i < 24; i++) {
+        ctx.beginPath();
+        ctx.arc(Math.random() * w, Math.random() * h, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else {
+      raf = requestAnimationFrame(draw);
+    }
 
     addEventListener("resize", resize, { passive: true });
     addEventListener("pointermove", onMove, { passive: true });
+    addEventListener("pointerleave", onLeave, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
 
     const mo = new MutationObserver(() => {
-      if (reduced) paintStatic();
+      if (reduced) {
+        fillBase();
+      }
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
@@ -140,6 +252,7 @@ export function Background() {
       cancelAnimationFrame(raf);
       removeEventListener("resize", resize);
       removeEventListener("pointermove", onMove);
+      removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
       mo.disconnect();
     };
@@ -152,4 +265,21 @@ export function Background() {
       className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
     />
   );
+}
+
+function roundRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
 }

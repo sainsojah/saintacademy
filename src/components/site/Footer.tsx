@@ -21,7 +21,7 @@ const link = "transition-colors duration-state-change hover:text-primary";
 export function Footer() {
   return (
     <footer className="border-t border-outline-variant bg-surface-container-lowest py-gutter-xl pb-24 md:pb-gutter-xl">
-      <div className="mx-auto max-w-7xl px-page-margin-mobile md:px-page-margin">
+      <div className="page-shell">
         <div className="grid grid-cols-1 gap-gutter-xl md:grid-cols-12">
           <div className="flex max-w-sm flex-col gap-gutter-sm md:col-span-5">
             <div className="flex items-center gap-gutter-sm">

@@ -7,7 +7,7 @@ import { WA } from "@/lib/messages";
 export function FinalCta() {
   return (
     <Reveal as="section" className="bg-forest text-on-forest">
-      <div className="mx-auto flex max-w-7xl flex-col items-start gap-gutter-lg px-page-margin-mobile py-section-mobile md:flex-row md:items-end md:justify-between md:px-page-margin md:py-section">
+      <div className="page-shell flex flex-col items-start gap-gutter-lg py-section-mobile md:flex-row md:items-end md:justify-between md:py-section">
         <div className="max-w-2xl">
           <span className="font-mono text-mono-sm uppercase tracking-[0.16em] text-brass">Start today</span>
           <h2 className="mt-gutter-sm font-display text-display-md-mobile text-on-forest md:text-display-md">

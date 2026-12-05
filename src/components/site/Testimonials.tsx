@@ -12,7 +12,7 @@ export function Testimonials() {
   const next = () => setI((v) => (v + 1) % testimonials.length);
 
   return (
-    <Reveal as="section" id="testimonials" className="mx-auto max-w-7xl px-page-margin-mobile py-section-mobile md:px-page-margin md:py-section">
+    <Reveal as="section" id="testimonials" className="page-shell py-section-mobile md:py-section">
       <SectionHeading
         index="05"
         tone="brass"

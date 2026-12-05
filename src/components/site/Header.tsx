@@ -42,7 +42,7 @@ export function Header() {
           : "border-transparent bg-surface/70",
       )}
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-gutter-md px-page-margin-mobile md:h-16 md:px-page-margin">
+      <div className="page-shell flex h-14 items-center justify-between gap-gutter-md md:h-16">
         <Link
           to="/"
           className="group flex shrink-0 items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"

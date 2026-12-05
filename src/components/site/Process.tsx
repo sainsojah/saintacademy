@@ -23,7 +23,7 @@ export function Process({
 
   return (
     <Reveal as="section" id="process" className="border-y border-outline-variant bg-surface-container-lowest/70 py-section-mobile md:py-section">
-      <div className="mx-auto max-w-7xl px-page-margin-mobile md:px-page-margin">
+      <div className="page-shell">
         <SectionHeading index="02" tone={tone === "primary" ? "primary" : "brass"} eyebrow="Process" title={title} />
         <div ref={ref} className="relative">
           <div

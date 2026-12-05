@@ -59,7 +59,7 @@ export function PlanCard({ p }: { p: Plan }) {
 
 export function Pricing() {
   return (
-    <Reveal as="section" id="pricing" className="mx-auto max-w-7xl px-page-margin-mobile py-section-mobile md:px-page-margin md:py-section">
+    <Reveal as="section" id="pricing" className="page-shell py-section-mobile md:py-section">
       <SectionHeading
         index="03"
         eyebrow="Pricing"

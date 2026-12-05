@@ -34,7 +34,7 @@ export function Contact({ defaultService }: { defaultService?: string }) {
 
   return (
     <Reveal as="section" id="contact" className="border-t border-outline-variant bg-surface-container-lowest/80 py-section-mobile md:py-section">
-      <div className="mx-auto max-w-7xl px-page-margin-mobile md:px-page-margin">
+      <div className="page-shell">
         <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-gutter-lg lg:col-span-5">
             <SectionHeading
