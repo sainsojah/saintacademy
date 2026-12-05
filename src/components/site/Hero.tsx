@@ -49,7 +49,7 @@ export function Hero() {
           <div className="animate-fade-up w-full [animation-delay:100ms]">
             <TextRewrite
               className="mt-gutter-xs"
-              seoText="Websites and AI that work as hard as you do. Saint Enterprise builds business websites, WhatsApp chatbots and custom software for companies in Zimbabwe and beyond."
+              seoText="Saint Enterprise — websites, WhatsApp chatbots and custom software for businesses in Zimbabwe and beyond."
             />
           </div>
 

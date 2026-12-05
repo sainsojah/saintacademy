@@ -77,13 +77,12 @@ export function Background() {
       // Very soft silk washes — opacity kept low to avoid muddy grey blobs
       const blobs = dark
         ? [
-            { cx: 0.22 + Math.sin(t) * 0.03, cy: 0.28, r: 0.45, c: "rgba(11,79,58,0.10)" },
-            { cx: 0.78 + Math.cos(t * 0.7) * 0.025, cy: 0.68, r: 0.4, c: "rgba(176,141,87,0.06)" },
+            { cx: 0.22 + Math.sin(t) * 0.03, cy: 0.28, r: 0.45, c: "rgba(11,79,58,0.07)" },
+            { cx: 0.78 + Math.cos(t * 0.7) * 0.025, cy: 0.68, r: 0.4, c: "rgba(176,141,87,0.04)" },
           ]
         : [
-            { cx: 0.2 + Math.sin(t) * 0.03, cy: 0.22, r: 0.48, c: "rgba(196,220,208,0.22)" },
-            { cx: 0.8 + Math.cos(t * 0.7) * 0.025, cy: 0.72, r: 0.42, c: "rgba(214,196,160,0.14)" },
-            { cx: 0.55 + Math.sin(t * 0.5) * 0.04, cy: 0.48, r: 0.35, c: "rgba(252,251,248,0.4)" },
+            { cx: 0.18 + Math.sin(t) * 0.025, cy: 0.18, r: 0.5, c: "rgba(196,220,208,0.12)" },
+            { cx: 0.82 + Math.cos(t * 0.7) * 0.02, cy: 0.78, r: 0.45, c: "rgba(214,196,160,0.08)" },
           ];
 
       for (const b of blobs) {
